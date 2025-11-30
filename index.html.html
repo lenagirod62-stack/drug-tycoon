@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 Drug Empire Tycoon - Ultimate Edition</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Rajdhani', sans-serif; }
+        .cyber-font { font-family: 'Orbitron', monospace; }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0f0f1a 100%);
+        }
+        
+        .neon-green { text-shadow: 0 0 10px #22c55e, 0 0 20px #22c55e, 0 0 40px #22c55e; }
+        .neon-purple { text-shadow: 0 0 10px #a855f7, 0 0 20px #a855f7; }
+        .neon-red { text-shadow: 0 0 10px #ef4444, 0 0 20px #ef4444; }
+        .neon-blue { text-shadow: 0 0 10px #3b82f6, 0 0 20px #3b82f6; }
+        .neon-yellow { text-shadow: 0 0 10px #eab308, 0 0 20px #eab308; }
+        
+        .glass {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .glass-dark {
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .glow-card {
+            transition: all 0.3s ease;
+        }
+        .glow-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 0 30px rgba(34, 197, 94, 0.3);
+        }
+        
+        .glow-card-purple:hover { box-shadow: 0 0 30px rgba(168, 85, 247, 0.3); }
+        .glow-card-red:hover { box-shadow: 0 0 30px rgba(239, 68, 68, 0.3); }
+        .glow-card-blue:hover { box-shadow: 0 0 30px rgba(59, 130, 246, 0.3); }
+        .glow-card-yellow:hover { box-shadow: 0 0 30px rgba(234, 179, 8, 0.3); }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(34, 197, 94, 0.8); }
+        }
+        .pulse-glow { animation: pulse-glow 2s infinite; }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px) rotate(-1deg); }
+            75% { transform: translateX(5px) rotate(1deg); }
+        }
+        .shake { animation: shake 0.3s infinite; }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .slide-in { animation: slideIn 0.3s ease-out; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .fade-in { animation: fadeIn 0.3s ease-out; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .float { animation: float 3s ease-in-out infinite; }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #22c55e, #16a34a, #22c55e);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .tab-active {
+            background: linear-gradient(180deg, rgba(34, 197, 94, 0.2) 0%, transparent 100%);
+            border-bottom: 3px solid #22c55e;
+        }
+        
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); }
+        ::-webkit-scrollbar-thumb { background: #22c55e; border-radius: 4px; }
+        
+        .drug-weed { border-color: #22c55e; }
+        .drug-hash { border-color: #92400e; }
+        .drug-coke { border-color: #f5f5f5; }
+        .drug-meth { border-color: #06b6d4; }
+        .drug-lsd { border-color: #f472b6; }
+        .drug-mdma { border-color: #a855f7; }
+        .drug-ecstasy { border-color: #ec4899; }
+        .drug-pcp { border-color: #f97316; }
+        
+        .level-bar {
+            background: linear-gradient(90deg, #fbbf24, #f59e0b);
+        }
+        
+        .event-popup {
+            animation: eventPop 0.5s ease-out;
+        }
+        
+        @keyframes eventPop {
+            0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+            50% { transform: scale(1.1) rotate(2deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        
+        .heat-low { color: #22c55e; }
+        .heat-medium { color: #eab308; }
+        .heat-high { color: #f97316; }
+        .heat-critical { color: #ef4444; animation: pulse 0.5s infinite; }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="text-white min-h-screen overflow-x-hidden">
+    <!-- Top Bar -->
+    <header class="glass-dark sticky top-0 z-40 border-b border-green-500/30">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center flex-wrap gap-3">
+                <div class="flex items-center gap-3">
+                    <h1 class="cyber-font text-xl md:text-2xl font-black neon-green">💊 DRUG EMPIRE</h1>
+                    <div class="hidden md:flex items-center gap-2 glass rounded-full px-3 py-1">
+                        <span class="text-xs text-gray-400">LVL</span>
+                        <span id="player-level" class="cyber-font font-bold text-yellow-400">1</span>
+                        <div class="w-20 h-2 bg-gray-700 rounded-full overflow-hidden">
+                            <div id="xp-bar" class="level-bar h-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex gap-4 md:gap-6 flex-wrap items-center">
+                    <div class="text-center glass rounded-lg px-3 py-1">
+                        <p class="text-[10px] text-gray-400 uppercase tracking-wider">Cash</p>
+                        <p id="cash" class="text-lg md:text-xl font-bold text-green-400 cyber-font">$1,000</p>
+                    </div>
+                    <div class="text-center glass rounded-lg px-3 py-1">
+                        <p class="text-[10px] text-gray-400 uppercase tracking-wider">Crypto</p>
+                        <p id="crypto" class="text-lg md:text-xl font-bold text-yellow-400 cyber-font">₿0</p>
+                    </div>
+                    <div class="text-center glass rounded-lg px-3 py-1">
+                        <p class="text-[10px] text-gray-400 uppercase tracking-wider">Réputation</p>
+                        <p id="reputation" class="text-lg md:text-xl font-bold text-purple-400">⭐ 0</p>
+                    </div>
+                    <div class="text-center glass rounded-lg px-3 py-1">
+                        <p class="text-[10px] text-gray-400 uppercase tracking-wider">Heat</p>
+                        <p id="heat" class="text-lg md:text-xl font-bold heat-low">🔥 0%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="glass-dark border-b border-gray-700/50 sticky top-16 z-30 overflow-x-auto">
+        <div class="container mx-auto flex">
+            <button onclick="showTab('production')" class="tab-btn px-4 md:px-6 py-3 whitespace-nowrap hover:bg-white/5 transition-all tab-active" data-tab="production">
+                <span class="text-xl">🧪</span>
+                <span class="hidden md:inline ml-2">Production</span>
+            </button>
+            <button onclick="showTab('market')" class="tab-btn px-4 md:px-6 py-3 whitespace-nowrap hover:bg-white/5 transition-all" data-tab="market">
+                <span class="text-xl">💰</span>
+                <span class="hidden md:inline ml-2">Marché</span>
+            </button>
+            <button onclick="showTab('lab')" class="tab-btn px-4 md:px-6 py-3 whitespace-nowrap hover:bg-white/5 transition-all" data-tab="lab">
+                <span class="text-xl">🔬</span>
+                <span class="hidden md:inline ml-2">Laboratoire</span>
+            </button>
+            <button onclick="showTab('upgrades')" class="tab-btn px-4 md:px-6 py-3 whitespace-nowrap hover:bg-white/5 transition-all" data-tab="upgrades">
+                <span class="text-xl">⚡</span>
+                <span class="hidden md:inline ml-2">Upgrades</span>
+            </button>
+            <button onclick="showTab('gang')" class="tab-btn px-4 md:px-6 py-3 whitespace-nowrap hover:bg-white/5 transition-all" data-tab="gang">
+                <span class="text-xl">🔫</span>
+                <span class="hidden md:inline ml-2">Gang Wars</span>
+            </button>
+            <button onclick="showTab('empire')" class="tab-btn px-4 md:px-6 py-3 whitespace-nowrap hover:bg-white/5 transition-all" data-tab="empire">
+                <span class="text-xl">🏛️</span>
+                <span class="hidden md:inline ml-2">Empire</span>
+            </button>
+            <button onclick="showTab('stats')" class="tab-btn px-4 md:px-6 py-3 whitespace-nowrap hover:bg-white/5 transition-all" data-tab="stats">
+                <span class="text-xl">📊</span>
+                <span class="hidden md:inline ml-2">Stats</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto p-4 pb-20">
+        
+        <!-- Production Tab -->
+        <div id="tab-production" class="tab-content fade-in">
+            <!-- Drug Categories -->
+            <div class="flex flex-wrap gap-2 mb-6">
+                <button onclick="filterDrugs('all')" class="drug-filter px-4 py-2 rounded-lg glass border-2 border-green-500 text-green-400 font-bold">Tout</button>
+                <button onclick="filterDrugs('weed')" class="drug-filter px-4 py-2 rounded-lg glass border-2 border-transparent hover:border-green-500">🌿 Weed</button>
+                <button onclick="filterDrugs('hash')" class="drug-filter px-4 py-2 rounded-lg glass border-2 border-transparent hover:border-amber-700">🟤 Haschisch</button>
+                <button onclick="filterDrugs('coke')" class="drug-filter px-4 py-2 rounded-lg glass border-2 border-transparent hover:border-white">❄️ Cocaine</button>
+                <button onclick="filterDrugs('meth')" class="drug-filter px-4 py-2 rounded-lg glass border-2 border-transparent hover:border-cyan-400">💎 Meth</button>
+                <button onclick="filterDrugs('psyche')" class="drug-filter px-4 py-2 rounded-lg glass border-2 border-transparent hover:border-pink-400">🌈 Psyché</button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="drugs-container">
+                <!-- Generated dynamically -->
+            </div>
+            
+            <!-- Unlock Section -->
+            <div class="mt-8 glass rounded-2xl p-6 border border-purple-500/30">
+                <h3 class="text-2xl font-bold mb-4 text-purple-400 flex items-center gap-2">
+                    <span class="text-3xl">🔓</span> Débloquer Nouvelles Drogues
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="unlock-drugs">
+                    <!-- Generated dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Market Tab -->
+        <div id="tab-market" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Inventory -->
+                <div class="glass rounded-2xl p-6 border border-green-500/30">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <span class="text-2xl">📦</span> Ton Stock
+                    </h3>
+                    <div id="inventory" class="space-y-2 max-h-96 overflow-y-auto">
+                        <!-- Dynamic -->
+                    </div>
+                </div>
+                
+                <!-- Clients -->
+                <div class="lg:col-span-2 glass rounded-2xl p-6 border border-yellow-500/30">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold flex items-center gap-2">
+                            <span class="text-2xl">🛒</span> Clients Disponibles
+                        </h3>
+                        <div class="flex items-center gap-2 text-sm text-gray-400">
+                            <span>⏱️</span>
+                            <span id="client-timer">30s</span>
+                        </div>
+                    </div>
+                    <div id="clients" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Dynamic -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Black Market -->
+            <div class="mt-6 glass rounded-2xl p-6 border border-red-500/30">
+                <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <span class="text-2xl">🏴‍☠️</span> Marché Noir - Gros Deals
+                </h3>
+                <div id="big-deals" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Dynamic -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Lab Tab -->
+        <div id="tab-lab" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Research -->
+                <div class="glass rounded-2xl p-6 border border-cyan-500/30">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <span class="text-2xl">🔬</span> Recherche & Développement
+                    </h3>
+                    <div id="research-list" class="space-y-3">
+                        <!-- Dynamic -->
+                    </div>
+                </div>
+                
+                <!-- Recipes -->
+                <div class="glass rounded-2xl p-6 border border-purple-500/30">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <span class="text-2xl">📜</span> Recettes Spéciales
+                    </h3>
+                    <div id="recipes-list" class="space-y-3">
+                        <!-- Dynamic -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upgrades Tab -->
+        <div id="tab-upgrades" class="tab-content hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <!-- Production Upgrades -->
+                <div class="glass rounded-2xl p-6 border border-green-500/30 glow-card">
+                    <h3 class="text-xl font-bold mb-4 text-green-400 flex items-center gap-2">
+                        <span class="text-2xl">🏭</span> Production
+                    </h3>
+                    <div id="prod-upgrades" class="space-y-3"></div>
+                </div>
+                
+                <!-- Business Upgrades -->
+                <div class="glass rounded-2xl p-6 border border-yellow-500/30 glow-card glow-card-yellow">
+                    <h3 class="text-xl font-bold mb-4 text-yellow-400 flex items-center gap-2">
+                        <span class="text-2xl">💼</span> Business
+                    </h3>
+                    <div id="biz-upgrades" class="space-y-3"></div>
+                </div>
+                
+                <!-- Defense Upgrades -->
+                <div class="glass rounded-2xl p-6 border border-blue-500/30 glow-card glow-card-blue">
+                    <h3 class="text-xl font-bold mb-4 text-blue-400 flex items-center gap-2">
+                        <span class="text-2xl">🛡️</span> Défense
+                    </h3>
+                    <div id="def-upgrades" class="space-y-3"></div>
+                </div>
+                
+                <!-- Staff -->
+                <div class="glass rounded-2xl p-6 border border-purple-500/30 glow-card glow-card-purple">
+                    <h3 class="text-xl font-bold mb-4 text-purple-400 flex items-center gap-2">
+                        <span class="text-2xl">👥</span> Personnel
+                    </h3>
+                    <div id="staff-upgrades" class="space-y-3"></div>
+                </div>
+                
+                <!-- Stealth -->
+                <div class="glass rounded-2xl p-6 border border-gray-500/30 glow-card">
+                    <h3 class="text-xl font-bold mb-4 text-gray-400 flex items-center gap-2">
+                        <span class="text-2xl">🥷</span> Discrétion
+                    </h3>
+                    <div id="stealth-upgrades" class="space-y-3"></div>
+                </div>
+                
+                <!-- Vehicles -->
+                <div class="glass rounded-2xl p-6 border border-red-500/30 glow-card glow-card-red">
+                    <h3 class="text-xl font-bold mb-4 text-red-400 flex items-center gap-2">
+                        <span class="text-2xl">🚗</span> Véhicules
+                    </h3>
+                    <div id="vehicle-upgrades" class="space-y-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gang Wars Tab -->
+        <div id="tab-gang" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Your Gang -->
+                <div class="glass rounded-2xl p-6 border border-green-500/30">
+                    <h3 class="text-xl font-bold mb-4 text-green-400 flex items-center gap-2">
+                        <span class="text-2xl">👑</span> Ton Gang
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-3 glass rounded-lg">
+                            <span class="flex items-center gap-2">💪 Puissance</span>
+                            <span id="gang-power" class="font-bold text-green-400 cyber-font">10</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 glass rounded-lg">
+                            <span class="flex items-center gap-2">🛡️ Défense</span>
+                            <span id="gang-defense" class="font-bold text-blue-400 cyber-font">5</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 glass rounded-lg">
+                            <span class="flex items-center gap-2">👥 Membres</span>
+                            <span id="gang-members" class="font-bold text-purple-400 cyber-font">3</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 glass rounded-lg">
+                            <span class="flex items-center gap-2">🏴 Territoires</span>
+                            <span id="gang-territories" class="font-bold text-yellow-400 cyber-font">1</span>
+                        </div>
+                        <div class="flex justify-between items-center p-3 glass rounded-lg">
+                            <span class="flex items-center gap-2">🔫 Armes</span>
+                            <span id="gang-weapons" class="font-bold text-red-400 cyber-font">Pistolets</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Territories -->
+                <div class="lg:col-span-2 glass rounded-2xl p-6 border border-orange-500/30">
+                    <h3 class="text-xl font-bold mb-4 text-orange-400 flex items-center gap-2">
+                        <span class="text-2xl">🗺️</span> Territoires
+                    </h3>
+                    <div id="territory-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                </div>
+            </div>
+            
+            <!-- Rival Gangs -->
+            <div class="mt-6 glass rounded-2xl p-6 border border-red-500/30">
+                <h3 class="text-xl font-bold mb-4 text-red-400 flex items-center gap-2">
+                    <span class="text-2xl">⚔️</span> Gangs Rivaux
+                </h3>
+                <div id="rival-gangs" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+            </div>
+        </div>
+
+        <!-- Empire Tab -->
+        <div id="tab-empire" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Properties -->
+                <div class="glass rounded-2xl p-6 border border-yellow-500/30">
+                    <h3 class="text-xl font-bold mb-4 text-yellow-400 flex items-center gap-2">
+                        <span class="text-2xl">🏠</span> Propriétés
+                    </h3>
+                    <div id="properties-list" class="space-y-3"></div>
+                </div>
+                
+                <!-- Businesses -->
+                <div class="glass rounded-2xl p-6 border border-green-500/30">
+                    <h3 class="text-xl font-bold mb-4 text-green-400 flex items-center gap-2">
+                        <span class="text-2xl">🏪</span> Business Légaux (Blanchiment)
+                    </h3>
+                    <div id="businesses-list" class="space-y-3"></div>
+                </div>
+            </div>
+            
+            <!-- Connections -->
+            <div class="mt-6 glass rounded-2xl p-6 border border-purple-500/30">
+                <h3 class="text-xl font-bold mb-4 text-purple-400 flex items-center gap-2">
+                    <span class="text-2xl">🤝</span> Connexions
+                </h3>
+                <div id="connections-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </div>
+
+        <!-- Stats Tab -->
+        <div id="tab-stats" class="tab-content hidden">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                <div class="glass rounded-xl p-4 text-center glow-card">
+                    <p class="text-4xl mb-2">💵</p>
+                    <p class="text-xs text-gray-400">Total Gagné</p>
+                    <p id="stat-earned" class="text-xl font-bold text-green-400 cyber-font">$0</p>
+                </div>
+                <div class="glass rounded-xl p-4 text-center glow-card">
+                    <p class="text-4xl mb-2">📦</p>
+                    <p class="text-xs text-gray-400">Produit</p>
+                    <p id="stat-produced" class="text-xl font-bold text-blue-400 cyber-font">0g</p>
+                </div>
+                <div class="glass rounded-xl p-4 text-center glow-card">
+                    <p class="text-4xl mb-2">🤝</p>
+                    <p class="text-xs text-gray-400">Ventes</p>
+                    <p id="stat-sales" class="text-xl font-bold text-purple-400 cyber-font">0</p>
+                </div>
+                <div class="glass rounded-xl p-4 text-center glow-card">
+                    <p class="text-4xl mb-2">⚔️</p>
+                    <p class="text-xs text-gray-400">Batailles</p>
+                    <p id="stat-battles" class="text-xl font-bold text-red-400 cyber-font">0</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass rounded-2xl p-6 border border-green-500/30">
+                    <h3 class="text-xl font-bold mb-4">📈 Revenus</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span>Par minute:</span>
+                            <span id="income-min" class="text-green-400 font-bold">$0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Par heure:</span>
+                            <span id="income-hour" class="text-green-400 font-bold">$0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Revenus passifs:</span>
+                            <span id="passive-income" class="text-yellow-400 font-bold">$0/s</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass rounded-2xl p-6 border border-purple-500/30">
+                    <h3 class="text-xl font-bold mb-4">🏆 Achievements</h3>
+                    <div id="achievements" class="space-y-2 max-h-64 overflow-y-auto"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notifications -->
+    <div id="notifications" class="fixed top-24 right-4 space-y-2 z-50 max-w-sm"></div>
+
+    <!-- Event Modal -->
+    <div id="event-modal" class="fixed inset-0 bg-black/90 hidden items-center justify-center z-50 p-4">
+        <div id="event-content" class="glass rounded-2xl p-6 max-w-lg w-full event-popup border-2 border-yellow-500">
+            <!-- Dynamic event content -->
+        </div>
+    </div>
+
+    <!-- Police Raid Modal -->
+    <div id="raid-modal" class="fixed inset-0 bg-black/90 hidden items-center justify-center z-50 p-4">
+        <div class="glass rounded-2xl p-6 max-w-lg w-full border-2 border-red-500 shake">
+            <h3 class="text-3xl font-bold text-red-500 mb-4 flex items-center gap-3">
+                <span class="text-4xl">🚨</span> DESCENTE DE POLICE!
+            </h3>
+            <p id="raid-message" class="text-lg mb-6"></p>
+            <div class="grid grid-cols-3 gap-3">
+                <button onclick="handleRaid('bribe')" class="bg-yellow-600 hover:bg-yellow-700 py-3 px-4 rounded-xl font-bold transition-all">
+                    💰 Corrompre
+                </button>
+                <button onclick="handleRaid('fight')" class="bg-red-600 hover:bg-red-700 py-3 px-4 rounded-xl font-bold transition-all">
+                    🔫 Résister
+                </button>
+                <button onclick="handleRaid('flee')" class="bg-gray-600 hover:bg-gray-700 py-3 px-4 rounded-xl font-bold transition-all">
+                    🏃 Fuir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== GAME STATE ====================
+        let gameState = {
+            cash: 1000,
+            crypto: 0,
+            reputation: 0,
+            heat: 0,
+            level: 1,
+            xp: 0,
+            xpNeeded: 100,
+            territoriesOwned: 1,
+            
+            // Stats
+            totalEarned: 0,
+            totalProduced: 0,
+            totalSales: 0,
+            battlesWon: 0,
+            
+            // Multipliers
+            growSpeed: 1,
+            yieldMultiplier: 1,
+            priceMultiplier: 1,
+            heatReduction: 0,
+            
+            // Gang
+            gangPower: 10,
+            gangDefense: 5,
+            gangMembers: 3,
+            weaponTier: 0,
+            
+            // Inventory
+            inventory: {},
+            
+            // Unlocked
+            unlockedDrugs: ['og_kush'],
+            unlockedCategories: ['weed'],
+            
+            // Properties
+            ownedProperties: [],
+            ownedBusinesses: [],
+            connections: [],
+            
+            // Achievements
+            achievements: [],
+            
+            // Passive income
+            passiveIncome: 0
+        };
+
+        // ==================== DRUGS DATABASE ====================
+        const drugs = {
+            // === WEED ===
+            og_kush: { name: 'OG Kush', emoji: '🌿', category: 'weed', basePrice: 10, growTime: 5000, yield: 5, color: 'green', unlockCost: 0, heatGain: 1 },
+            purple_haze: { name: 'Purple Haze', emoji: '💜', category: 'weed', basePrice: 15, growTime: 7000, yield: 7, color: 'purple', unlockCost: 2000, heatGain: 1 },
+            white_widow: { name: 'White Widow', emoji: '🕸️', category: 'weed', basePrice: 20, growTime: 9000, yield: 10, color: 'gray', unlockCost: 5000, heatGain: 2 },
+            blue_dream: { name: 'Blue Dream', emoji: '💙', category: 'weed', basePrice: 25, growTime: 11000, yield: 12, color: 'blue', unlockCost: 10000, heatGain: 2 },
+            gorilla_glue: { name: 'Gorilla Glue', emoji: '🦍', category: 'weed', basePrice: 35, growTime: 14000, yield: 15, color: 'amber', unlockCost: 20000, heatGain: 2 },
+            sour_diesel: { name: 'Sour Diesel', emoji: '⛽', category: 'weed', basePrice: 45, growTime: 17000, yield: 18, color: 'yellow', unlockCost: 40000, heatGain: 3 },
+            northern_lights: { name: 'Northern Lights', emoji: '🌌', category: 'weed', basePrice: 55, growTime: 20000, yield: 20, color: 'indigo', unlockCost: 75000, heatGain: 3 },
+            girl_scout: { name: 'Girl Scout Cookies', emoji: '🍪', category: 'weed', basePrice: 70, growTime: 24000, yield: 24, color: 'pink', unlockCost: 120000, heatGain: 3 },
+            ak47: { name: 'AK-47', emoji: '🔫', category: 'weed', basePrice: 85, growTime: 28000, yield: 28, color: 'red', unlockCost: 200000, heatGain: 4 },
+            alien_og: { name: 'Alien OG', emoji: '👽', category: 'weed', basePrice: 100, growTime: 32000, yield: 32, color: 'lime', unlockCost: 350000, heatGain: 4 },
+            god_bud: { name: 'God Bud', emoji: '👼', category: 'weed', basePrice: 130, growTime: 38000, yield: 38, color: 'orange', unlockCost: 600000, heatGain: 5 },
+            moon_rocks: { name: 'Moon Rocks', emoji: '🌙', category: 'weed', basePrice: 200, growTime: 50000, yield: 50, color: 'slate', unlockCost: 1000000, heatGain: 6 },
+            
+            // === HASHISH ===
+            maroc_hash: { name: 'Maroc Hash', emoji: '🟤', category: 'hash', basePrice: 25, growTime: 8000, yield: 8, color: 'amber', unlockCost: 5000, heatGain: 2 },
+            afghan_black: { name: 'Afghan Black', emoji: '⬛', category: 'hash', basePrice: 40, growTime: 12000, yield: 12, color: 'stone', unlockCost: 15000, heatGain: 3 },
+            nepal_temple: { name: 'Nepal Temple Ball', emoji: '🔮', category: 'hash', basePrice: 60, growTime: 16000, yield: 15, color: 'violet', unlockCost: 40000, heatGain: 4 },
+            bubble_hash: { name: 'Bubble Hash', emoji: '🫧', category: 'hash', basePrice: 80, growTime: 20000, yield: 18, color: 'sky', unlockCost: 80000, heatGain: 4 },
+            rosin: { name: 'Rosin Press', emoji: '🍯', category: 'hash', basePrice: 120, growTime: 28000, yield: 22, color: 'yellow', unlockCost: 150000, heatGain: 5 },
+            ice_o_lator: { name: 'Ice-O-Lator', emoji: '🧊', category: 'hash', basePrice: 180, growTime: 35000, yield: 28, color: 'cyan', unlockCost: 300000, heatGain: 6 },
+            
+            // === COCAINE ===
+            colombia_white: { name: 'Colombia White', emoji: '❄️', category: 'coke', basePrice: 80, growTime: 15000, yield: 10, color: 'white', unlockCost: 50000, heatGain: 8 },
+            peruvian_flake: { name: 'Peruvian Flake', emoji: '🏔️', category: 'coke', basePrice: 120, growTime: 20000, yield: 12, color: 'slate', unlockCost: 100000, heatGain: 10 },
+            bolivian_marching: { name: 'Bolivian March', emoji: '🎺', category: 'coke', basePrice: 180, growTime: 28000, yield: 15, color: 'zinc', unlockCost: 200000, heatGain: 12 },
+            fishscale: { name: 'Fishscale', emoji: '🐟', category: 'coke', basePrice: 250, growTime: 35000, yield: 18, color: 'blue', unlockCost: 400000, heatGain: 15 },
+            pink_coke: { name: 'Pink Cocaine', emoji: '🩷', category: 'coke', basePrice: 400, growTime: 45000, yield: 22, color: 'pink', unlockCost: 800000, heatGain: 18 },
+            crack: { name: 'Crack Rock', emoji: '💎', category: 'coke', basePrice: 60, growTime: 10000, yield: 20, color: 'amber', unlockCost: 75000, heatGain: 20 },
+            
+            // === METH ===
+            basic_meth: { name: 'Meth Standard', emoji: '🔷', category: 'meth', basePrice: 70, growTime: 18000, yield: 12, color: 'blue', unlockCost: 60000, heatGain: 12 },
+            blue_sky: { name: 'Blue Sky', emoji: '💠', category: 'meth', basePrice: 150, growTime: 25000, yield: 15, color: 'cyan', unlockCost: 150000, heatGain: 15 },
+            glass: { name: 'Glass', emoji: '🪟', category: 'meth', basePrice: 200, growTime: 32000, yield: 18, color: 'slate', unlockCost: 300000, heatGain: 18 },
+            ice: { name: 'Ice Crystal', emoji: '🧊', category: 'meth', basePrice: 300, growTime: 42000, yield: 22, color: 'sky', unlockCost: 500000, heatGain: 22 },
+            heisenberg: { name: 'Heisenberg Blue', emoji: '👨‍🔬', category: 'meth', basePrice: 500, growTime: 55000, yield: 30, color: 'blue', unlockCost: 1000000, heatGain: 25 },
+            
+            // === PSYCHEDELICS ===
+            lsd_basic: { name: 'LSD Tabs', emoji: '🌈', category: 'psyche', basePrice: 30, growTime: 12000, yield: 20, color: 'violet', unlockCost: 25000, heatGain: 5 },
+            lsd_gel: { name: 'LSD Gel Tabs', emoji: '💎', category: 'psyche', basePrice: 50, growTime: 18000, yield: 25, color: 'purple', unlockCost: 60000, heatGain: 6 },
+            lsd_liquid: { name: 'LSD Liquide', emoji: '💧', category: 'psyche', basePrice: 80, growTime: 25000, yield: 30, color: 'indigo', unlockCost: 120000, heatGain: 7 },
+            shrooms: { name: 'Magic Mushrooms', emoji: '🍄', category: 'psyche', basePrice: 25, growTime: 10000, yield: 15, color: 'red', unlockCost: 15000, heatGain: 3 },
+            dmt: { name: 'DMT Crystal', emoji: '✨', category: 'psyche', basePrice: 150, growTime: 35000, yield: 10, color: 'orange', unlockCost: 250000, heatGain: 8 },
+            
+            mdma_pills: { name: 'MDMA Pills', emoji: '💊', category: 'psyche', basePrice: 20, growTime: 8000, yield: 30, color: 'pink', unlockCost: 20000, heatGain: 6 },
+            mdma_crystal: { name: 'MDMA Crystal', emoji: '💜', category: 'psyche', basePrice: 60, growTime: 15000, yield: 15, color: 'purple', unlockCost: 80000, heatGain: 8 },
+            molly: { name: 'Pure Molly', emoji: '🩷', category: 'psyche', basePrice: 100, growTime: 22000, yield: 12, color: 'rose', unlockCost: 180000, heatGain: 10 },
+            
+            ecstasy_basic: { name: 'Ecstasy Classic', emoji: '😍', category: 'psyche', basePrice: 15, growTime: 6000, yield: 40, color: 'green', unlockCost: 10000, heatGain: 5 },
+            ecstasy_superman: { name: 'Superman Pills', emoji: '🦸', category: 'psyche', basePrice: 25, growTime: 10000, yield: 35, color: 'red', unlockCost: 35000, heatGain: 6 },
+            ecstasy_tesla: { name: 'Tesla Pills', emoji: '⚡', category: 'psyche', basePrice: 40, growTime: 14000, yield: 30, color: 'yellow', unlockCost: 70000, heatGain: 7 },
+            ecstasy_punisher: { name: 'Punisher Pills', emoji: '💀', category: 'psyche', basePrice: 60, growTime: 20000, yield: 25, color: 'slate', unlockCost: 140000, heatGain: 9 },
+            
+            pcp: { name: 'PCP Angel Dust', emoji: '👼', category: 'psyche', basePrice: 40, growTime: 14000, yield: 18, color: 'gray', unlockCost: 45000, heatGain: 15 },
+            ketamine: { name: 'Ketamine', emoji: '🐴', category: 'psyche', basePrice: 70, growTime: 18000, yield: 14, color: 'teal', unlockCost: 90000, heatGain: 10 },
+            ghb: { name: 'GHB', emoji: '🧪', category: 'psyche', basePrice: 35, growTime: 12000, yield: 25, color: 'blue', unlockCost: 55000, heatGain: 12 }
+        };
+
+        // Growing plants tracker
+        let growingPlants = {};
+        let clients = [];
+        let bigDeals = [];
+        let clientTimer = 30;
+
+        // ==================== TERRITORIES ====================
+        const territories = [
+            { id: 'park', name: 'Le Parc', power: 15, reward: 500, income: 10, owned: false },
+            { id: 'downtown', name: 'Centre-Ville', power: 30, reward: 2000, income: 25, owned: false },
+            { id: 'suburbs', name: 'Banlieue', power: 50, reward: 5000, income: 50, owned: false },
+            { id: 'industrial', name: 'Zone Industrielle', power: 80, reward: 10000, income: 100, owned: false },
+            { id: 'port', name: 'Le Port', power: 120, reward: 25000, income: 200, owned: false },
+            { id: 'airport', name: 'Aéroport', power: 180, reward: 50000, income: 400, owned: false },
+            { id: 'downtown_vip', name: 'Quartier VIP', power: 250, reward: 100000, income: 750, owned: false },
+            { id: 'international', name: 'Routes Internationales', power: 400, reward: 250000, income: 1500, owned: false }
+        ];
+
+        // ==================== RIVAL GANGS ====================
+        const rivalGangs = [
+            { name: 'Los Pequeños', emoji: '🐀', power: 25, loot: 1500, alive: true },
+            { name: 'Ballas', emoji: '💜', power: 50, loot: 5000, alive: true },
+            { name: 'Vagos', emoji: '💛', power: 80, loot: 12000, alive: true },
+            { name: 'Triads', emoji: '🐉', power: 130, loot: 30000, alive: true },
+            { name: 'Yakuza', emoji: '🎌', power: 200, loot: 60000, alive: true },
+            { name: 'Cartel de Sinaloa', emoji: '🇲🇽', power: 300, loot: 120000, alive: true },
+            { name: 'Bratva', emoji: '🐻', power: 450, loot: 250000, alive: true },
+            { name: "Mafia Sicilienne", emoji: '🤌', power: 600, loot: 500000, alive: true }
+        ];
+
+        // ==================== UPGRADES ====================
+        const upgrades = {
+            production: [
+                { id: 'lights', name: 'Lampes LED', desc: '+25% vitesse', cost: 1000, effect: () => gameState.growSpeed *= 1.25, bought: false },
+                { id: 'hydro', name: 'Hydroponie', desc: '+50% vitesse', cost: 5000, effect: () => gameState.growSpeed *= 1.5, bought: false },
+                { id: 'auto_water', name: 'Arrosage Auto', desc: '+75% vitesse', cost: 15000, effect: () => gameState.growSpeed *= 1.75, bought: false },
+                { id: 'greenhouse', name: 'Grande Serre', desc: '+100% vitesse', cost: 50000, effect: () => gameState.growSpeed *= 2, bought: false },
+                { id: 'lab_equipment', name: 'Équipement Labo', desc: '+150% vitesse', cost: 150000, effect: () => gameState.growSpeed *= 2.5, bought: false },
+                { id: 'industrial_farm', name: 'Ferme Industrielle', desc: '+200% vitesse', cost: 500000, effect: () => gameState.growSpeed *= 3, bought: false }
+            ],
+            business: [
+                { id: 'contacts', name: 'Contacts VIP', desc: '+20% prix', cost: 2000, effect: () => gameState.priceMultiplier *= 1.2, bought: false },
+                { id: 'network', name: 'Réseau Étendu', desc: '+35% prix', cost: 8000, effect: () => gameState.priceMultiplier *= 1.35, bought: false },
+                { id: 'brand', name: 'Marque Premium', desc: '+50% prix', cost: 25000, effect: () => gameState.priceMultiplier *= 1.5, bought: false },
+                { id: 'export', name: 'Export International', desc: '+75% prix', cost: 80000, effect: () => gameState.priceMultiplier *= 1.75, bought: false },
+                { id: 'monopoly', name: 'Monopole', desc: '+100% prix', cost: 250000, effect: () => gameState.priceMultiplier *= 2, bought: false },
+                { id: 'cartel', name: 'Alliance Cartel', desc: '+150% prix', cost: 750000, effect: () => gameState.priceMultiplier *= 2.5, bought: false }
+            ],
+            defense: [
+                { id: 'cameras', name: 'Caméras', desc: '+10 défense', cost: 1500, effect: () => gameState.gangDefense += 10, bought: false },
+                { id: 'dogs', name: 'Chiens de Garde', desc: '+20 défense', cost: 5000, effect: () => gameState.gangDefense += 20, bought: false },
+                { id: 'guards', name: 'Gardes Armés', desc: '+40 défense', cost: 15000, effect: () => gameState.gangDefense += 40, bought: false },
+                { id: 'bunker', name: 'Bunker', desc: '+80 défense', cost: 50000, effect: () => gameState.gangDefense += 80, bought: false },
+                { id: 'mercenaries', name: 'Mercenaires', desc: '+150 défense', cost: 150000, effect: () => gameState.gangDefense += 150, bought: false },
+                { id: 'fortress', name: 'Forteresse', desc: '+300 défense', cost: 500000, effect: () => gameState.gangDefense += 300, bought: false }
+            ],
+            staff: [
+                { id: 'runners', name: 'Runners', desc: '+5 membres +15 power', cost: 3000, effect: () => { gameState.gangMembers += 5; gameState.gangPower += 15; }, bought: false },
+                { id: 'dealers', name: 'Dealers Pro', desc: '+10 membres +30 power', cost: 12000, effect: () => { gameState.gangMembers += 10; gameState.gangPower += 30; }, bought: false },
+                { id: 'enforcers', name: 'Enforcers', desc: '+8 membres +60 power', cost: 35000, effect: () => { gameState.gangMembers += 8; gameState.gangPower += 60; }, bought: false },
+                { id: 'hitmen', name: 'Tueurs à Gages', desc: '+5 membres +100 power', cost: 100000, effect: () => { gameState.gangMembers += 5; gameState.gangPower += 100; }, bought: false },
+                { id: 'army', name: 'Armée Privée', desc: '+30 membres +300 power', cost: 400000, effect: () => { gameState.gangMembers += 30; gameState.gangPower += 300; }, bought: false }
+            ],
+            stealth: [
+                { id: 'burner', name: 'Téléphones Jetables', desc: '-10% heat', cost: 2000, effect: () => gameState.heatReduction += 10, bought: false },
+                { id: 'lawyer', name: 'Avocat', desc: '-20% heat', cost: 10000, effect: () => gameState.heatReduction += 20, bought: false },
+                { id: 'corrupt_cop', name: 'Flic Corrompu', desc: '-35% heat', cost: 50000, effect: () => gameState.heatReduction += 35, bought: false },
+                { id: 'judge', name: 'Juge au Poche', desc: '-50% heat', cost: 200000, effect: () => gameState.heatReduction += 50, bought: false },
+                { id: 'politician', name: 'Politicien Allié', desc: '-75% heat', cost: 750000, effect: () => gameState.heatReduction += 75, bought: false }
+            ],
+            vehicles: [
+                { id: 'bike', name: 'Scooter', desc: 'Livraison +10%', cost: 1500, effect: () => gameState.priceMultiplier *= 1.1, bought: false },
+                { id: 'car', name: 'Voiture Banalisée', desc: 'Livraison +25%', cost: 8000, effect: () => gameState.priceMultiplier *= 1.25, bought: false },
+                { id: 'suv', name: 'SUV Blindé', desc: '+30 défense, +20%', cost: 40000, effect: () => { gameState.gangDefense += 30; gameState.priceMultiplier *= 1.2; }, bought: false },
+                { id: 'truck', name: 'Camion de Transport', desc: '+100% rendement', cost: 120000, effect: () => gameState.yieldMultiplier *= 2, bought: false },
+                { id: 'helicopter', name: 'Hélicoptère', desc: '+200% rendement, +50 power', cost: 500000, effect: () => { gameState.yieldMultiplier *= 3; gameState.gangPower += 50; }, bought: false },
+                { id: 'submarine', name: 'Sous-Marin', desc: 'Import illimité', cost: 2000000, effect: () => { gameState.yieldMultiplier *= 5; gameState.priceMultiplier *= 2; }, bought: false }
+            ]
+        };
+
+        // ==================== PROPERTIES ====================
+        const properties = [
+            { id: 'apartment', name: 'Appartement', desc: 'Base d\'opérations', cost: 10000, income: 50, owned: false },
+            { id: 'warehouse', name: 'Entrepôt', desc: '+Stock illimité', cost: 50000, income: 150, owned: false },
+            { id: 'mansion', name: 'Manoir', desc: 'Prestige +100 rep', cost: 200000, income: 500, owned: false },
+            { id: 'penthouse', name: 'Penthouse', desc: 'VIP Access', cost: 500000, income: 1200, owned: false },
+            { id: 'island', name: 'Île Privée', desc: 'Intouchable', cost: 5000000, income: 10000, owned: false }
+        ];
+
+        // ==================== BUSINESSES (Money Laundering) ====================
+        const businesses = [
+            { id: 'car_wash', name: 'Car Wash', desc: 'Blanchiment basic', cost: 25000, income: 100, owned: false },
+            { id: 'nightclub', name: 'Night Club', desc: 'Bon blanchiment', cost: 100000, income: 400, owned: false },
+            { id: 'restaurant', name: 'Restaurant', desc: 'Cover parfait', cost: 75000, income: 250, owned: false },
+            { id: 'casino', name: 'Casino', desc: 'Blanchiment massif', cost: 500000, income: 2000, owned: false },
+            { id: 'bank', name: 'Banque Offshore', desc: 'Argent invisible', cost: 2000000, income: 8000, owned: false }
+        ];
+
+        // ==================== CONNECTIONS ====================
+        const connections = [
+            { id: 'street_dealer', name: 'Dealer de Rue', desc: '+5% ventes', cost: 5000, bonus: 1.05, owned: false },
+            { id: 'club_owner', name: 'Propriétaire de Club', desc: '+10% ventes', cost: 20000, bonus: 1.1, owned: false },
+            { id: 'pharmacist', name: 'Pharmacien Véreux', desc: 'Débloque catégories', cost: 50000, bonus: 1.15, owned: false },
+            { id: 'chemist', name: 'Chimiste Expert', desc: '+50% qualité', cost: 150000, bonus: 1.5, owned: false },
+            { id: 'cartel_boss', name: 'Boss du Cartel', desc: 'Fournisseur VIP', cost: 500000, bonus: 2, owned: false },
+            { id: 'politician', name: 'Sénateur', desc: 'Protection légale', cost: 1000000, bonus: 2.5, owned: false }
+        ];
+
+        // ==================== EVENTS ====================
+        const events = [
+            { type: 'good', title: '🎉 Festival!', message: 'Un festival en ville! Prix x2 pendant 30 sec!', effect: () => { gameState.priceMultiplier *= 2; setTimeout(() => gameState.priceMultiplier /= 2, 30000); } },
+            { type: 'good', title: '💰 Gros Client!', message: 'Un rappeur veut 100g! +$5000 direct!', effect: () => { gameState.cash += 5000; gameState.totalEarned += 5000; } },
+            { type: 'good', title: '🔬 Découverte!', message: 'Nouvelle technique! +25% rendement permanent!', effect: () => gameState.yieldMultiplier *= 1.25 },
+            { type: 'good', title: '🤝 Alliance!', message: 'Gang allié! +50 puissance!', effect: () => gameState.gangPower += 50 },
+            { type: 'good', title: '📱 Viralité!', message: 'Ton produit est viral! +200 réputation!', effect: () => gameState.reputation += 200 },
+            { type: 'good', title: '💎 Jackpot Crypto!', message: 'Tes cryptos ont explosé! +500 ₿!', effect: () => gameState.crypto += 500 },
+            { type: 'bad', title: '🐀 Informateur!', message: 'Un rat dans ton équipe! +20% heat!', effect: () => gameState.heat = Math.min(100, gameState.heat + 20) },
+            { type: 'bad', title: '🔥 Incendie!', message: 'Ta planque a brûlé! -20% du cash!', effect: () => gameState.cash *= 0.8 },
+            { type: 'bad', title: '💀 Membre Tué!', message: 'Attaque rivale! -2 membres!', effect: () => gameState.gangMembers = Math.max(1, gameState.gangMembers - 2) },
+            { type: 'bad', title: '📉 Crash!', message: 'Tes cryptos ont crashé! -50%!', effect: () => gameState.crypto = Math.floor(gameState.crypto * 0.5) },
+            { type: 'neutral', title: '🎲 Pari!', message: 'Double ou rien sur $1000?', effect: () => { if (Math.random() > 0.5) { gameState.cash += 1000; showNotification('Tu as gagné! +$1000', 'success'); } else { gameState.cash -= 1000; showNotification('Perdu! -$1000', 'error'); } } },
+            { type: 'neutral', title: '🕵️ Indic!', message: 'Info sur un rival! -5000$ pour +100 power temp?', effect: () => { if (gameState.cash >= 5000) { gameState.cash -= 5000; gameState.gangPower += 100; setTimeout(() => gameState.gangPower -= 100, 60000); } } }
+        ];
+
+        // ==================== UTILITY FUNCTIONS ====================
+        function formatMoney(amount) {
+            if (amount >= 1000000000) return '$' + (amount / 1000000000).toFixed(2) + 'B';
+            if (amount >= 1000000) return '$' + (amount / 1000000).toFixed(2) + 'M';
+            if (amount >= 1000) return '$' + (amount / 1000).toFixed(1) + 'K';
+            return '$' + Math.floor(amount);
+        }
+
+        function showNotification(message, type = 'success') {
+            const container = document.getElementById('notifications');
+            const notif = document.createElement('div');
+            const colors = {
+                success: 'bg-green-600 border-green-400',
+                error: 'bg-red-600 border-red-400',
+                warning: 'bg-yellow-600 border-yellow-400',
+                info: 'bg-blue-600 border-blue-400'
+            };
+            notif.className = `slide-in p-4 rounded-xl shadow-2xl ${colors[type]} border-l-4 glass`;
+            notif.innerHTML = `<p class="font-bold">${message}</p>`;
+            container.appendChild(notif);
+            setTimeout(() => notif.remove(), 4000);
+        }
+
+        function addXP(amount) {
+            gameState.xp += amount;
+            while (gameState.xp >= gameState.xpNeeded) {
+                gameState.xp -= gameState.xpNeeded;
+                gameState.level++;
+                gameState.xpNeeded = Math.floor(gameState.xpNeeded * 1.5);
+                showNotification(`🎉 Level Up! Niveau ${gameState.level}!`, 'success');
+                // Level bonuses
+                gameState.gangPower += 5;
+                gameState.gangDefense += 3;
+            }
+            updateUI();
+        }
+
+        function updateHeatDisplay() {
+            const heatEl = document.getElementById('heat');
+            const heat = gameState.heat;
+            let heatClass = 'heat-low';
+            if (heat >= 75) heatClass = 'heat-critical';
+            else if (heat >= 50) heatClass = 'heat-high';
+            else if (heat >= 25) heatClass = 'heat-medium';
+            heatEl.className = `text-lg md:text-xl font-bold ${heatClass}`;
+            heatEl.textContent = `🔥 ${Math.floor(heat)}%`;
+        }
+
+        function updateUI() {
+            document.getElementById('cash').textContent = formatMoney(gameState.cash);
+            document.getElementById('crypto').textContent = '₿' + gameState.crypto;
+            document.getElementById('reputation').textContent = '⭐ ' + gameState.reputation;
+            document.getElementById('player-level').textContent = gameState.level;
+            document.getElementById('xp-bar').style.width = (gameState.xp / gameState.xpNeeded * 100) + '%';
+            
+            updateHeatDisplay();
+            
+            document.getElementById('gang-power').textContent = gameState.gangPower;
+            document.getElementById('gang-defense').textContent = gameState.gangDefense;
+            document.getElementById('gang-members').textContent = gameState.gangMembers;
+            document.getElementById('gang-territories').textContent = gameState.territoriesOwned;
+            
+            const weapons = ['Couteaux', 'Pistolets', 'SMGs', 'Fusils', 'Armes Lourdes', 'Arsenal Militaire'];
+            document.getElementById('gang-weapons').textContent = weapons[Math.min(gameState.weaponTier, 5)];
+            
+            document.getElementById('stat-earned').textContent = formatMoney(gameState.totalEarned);
+            document.getElementById('stat-produced').textContent = gameState.totalProduced.toFixed(0) + 'g';
+            document.getElementById('stat-sales').textContent = gameState.totalSales;
+            document.getElementById('stat-battles').textContent = gameState.battlesWon;
+            
+            // Calculate income
+            let incomePerMin = gameState.passiveIncome * 60;
+            document.getElementById('income-min').textContent = formatMoney(incomePerMin);
+            document.getElementById('income-hour').textContent = formatMoney(incomePerMin * 60);
+            document.getElementById('passive-income').textContent = formatMoney(gameState.passiveIncome) + '/s';
+        }
+
+        // ==================== TAB SYSTEM ====================
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('tab-active'));
+            
+            const tabEl = document.getElementById('tab-' + tabName);
+            tabEl.classList.remove('hidden');
+            tabEl.classList.add('fade-in');
+            
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('tab-active');
+            
+            // Refresh content
+            if (tabName === 'production') renderDrugs();
+            if (tabName === 'market') { renderInventory(); renderClients(); renderBigDeals(); }
+            if (tabName === 'upgrades') renderUpgrades();
+            if (tabName === 'gang') { renderTerritories(); renderRivalGangs(); }
+            if (tabName === 'empire') { renderProperties(); renderBusinesses(); renderConnections(); }
+            if (tabName === 'stats') renderAchievements();
+        }
+
+        // ==================== DRUG PRODUCTION ====================
+        let currentFilter = 'all';
+
+        function filterDrugs(category) {
+            currentFilter = category;
+            document.querySelectorAll('.drug-filter').forEach(btn => {
+                btn.classList.remove('border-green-500', 'text-green-400');
+                btn.classList.add('border-transparent');
+            });
+            event.target.classList.add('border-green-500', 'text-green-400');
+            event.target.classList.remove('border-transparent');
+            renderDrugs();
+        }
+
+        function renderDrugs() {
+            const container = document.getElementById('drugs-container');
+            container.innerHTML = '';
+            
+            gameState.unlockedDrugs.forEach(drugId => {
+                const drug = drugs[drugId];
+                if (currentFilter !== 'all' && drug.category !== currentFilter) return;
+                
+                const isGrowing = growingPlants[drugId];
+                const borderColor = `drug-${drug.category}`;
+                
+                container.innerHTML += `
+                    <div class="glass rounded-xl p-4 glow-card transition-all duration-300 border-2 ${borderColor} ${isGrowing ? 'pulse-glow' : ''}">
+                        <div class="text-center mb-3">
+                            <span class="text-5xl float">${drug.emoji}</span>
+                            <h3 class="font-bold text-lg mt-2">${drug.name}</h3>
+                            <span class="text-xs px-2 py-1 rounded-full glass text-${drug.color}-400">${drug.category.toUpperCase()}</span>
+                        </div>
+                        <div class="text-sm text-gray-400 space-y-1 mb-3">
+                            <div class="flex justify-between">
+                                <span>💰 Prix:</span>
+                                <span class="text-green-400">${formatMoney(drug.basePrice * gameState.priceMultiplier)}/g</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>📦 Rendement:</span>
+                                <span class="text-blue-400">${(drug.yield * gameState.yieldMultiplier).toFixed(1)}g</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>⏱️ Temps:</span>
+                                <span class="text-purple-400">${((drug.growTime / gameState.growSpeed) / 1000).toFixed(1)}s</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>🔥 Heat:</span>
+                                <span class="text-red-400">+${drug.heatGain}%</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="bg-gray-700/50 rounded-full h-3 overflow-hidden">
+                                <div id="progress-${drugId}" class="progress-bar h-full transition-all" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <button onclick="startProduction('${drugId}')" 
+                            class="w-full py-2 rounded-lg font-bold transition-all ${isGrowing ? 'bg-gray-600 cursor-not-allowed' : 'bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500'}"
+                            ${isGrowing ? 'disabled' : ''}>
+                            ${isGrowing ? '⏳ Production...' : '🧪 Produire'}
+                        </button>
+                    </div>
+                `;
+            });
+            
+            // Render unlock section
+            const unlockContainer = document.getElementById('unlock-drugs');
+            unlockContainer.innerHTML = '';
+            
+            Object.entries(drugs).forEach(([id, drug]) => {
+                if (!gameState.unlockedDrugs.includes(id) && gameState.unlockedCategories.includes(drug.category)) {
+                    unlockContainer.innerHTML += `
+                        <div class="glass rounded-lg p-4 flex items-center justify-between border border-purple-500/30">
+                            <div class="flex items-center gap-3">
+                                <span class="text-3xl">${drug.emoji}</span>
+                                <div>
+                                    <p class="font-bold">${drug.name}</p>
+                                    <p class="text-xs text-gray-400">${drug.category.toUpperCase()}</p>
+                                </div>
+                            </div>
+                            <button onclick="unlockDrug('${id}')" 
+                                class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 px-4 py-2 rounded-lg font-bold text-sm transition-all">
+                                🔓 ${formatMoney(drug.unlockCost)}
+                            </button>
+                        </div>
+                    `;
+                }
+            });
+
+            // Show locked categories
+            const lockedCategories = ['hash', 'coke', 'meth', 'psyche'].filter(c => !gameState.unlockedCategories.includes(c));
+            lockedCategories.forEach(cat => {
+                const catInfo = {
+                    hash: { name: 'Haschisch', emoji: '🟤', cost: 10000 },
+                    coke: { name: 'Cocaine', emoji: '❄️', cost: 50000 },
+                    meth: { name: 'Méthamphétamine', emoji: '💎', cost: 100000 },
+                    psyche: { name: 'Psychédéliques', emoji: '🌈', cost: 25000 }
+                };
+                const info = catInfo[cat];
+                unlockContainer.innerHTML += `
+                    <div class="glass rounded-lg p-4 flex items-center justify-between border border-red-500/30 opacity-75">
+                        <div class="flex items-center gap-3">
+                            <span class="text-3xl">${info.emoji}</span>
+                            <div>
+                                <p class="font-bold text-red-400">🔒 ${info.name}</p>
+                                <p class="text-xs text-gray-400">CATÉGORIE VERROUILLÉE</p>
+                            </div>
+                        </div>
+                        <button onclick="unlockCategory('${cat}')" 
+                            class="bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-500 hover:to-orange-500 px-4 py-2 rounded-lg font-bold text-sm transition-all">
+                            🔓 ${formatMoney(info.cost)}
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        function startProduction(drugId) {
+            if (growingPlants[drugId]) return;
+            
+            const drug = drugs[drugId];
+            const growTime = drug.growTime / gameState.growSpeed;
+            
+            growingPlants[drugId] = { startTime: Date.now(), duration: growTime };
+            
+            const updateProgress = () => {
+                const plant = growingPlants[drugId];
+                if (!plant) return;
+                
+                const elapsed = Date.now() - plant.startTime;
+                const progress = Math.min((elapsed / plant.duration) * 100, 100);
+                
+                const progressBar = document.getElementById(`progress-${drugId}`);
+                if (progressBar) progressBar.style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    const yieldAmount = drug.yield * gameState.yieldMultiplier;
+                    gameState.inventory[drugId] = (gameState.inventory[drugId] || 0) + yieldAmount;
+                    gameState.totalProduced += yieldAmount;
+                    gameState.reputation += Math.floor(yieldAmount / 3);
+                    gameState.heat = Math.min(100, gameState.heat + drug.heatGain * (1 - gameState.heatReduction / 100));
+                    
+                    addXP(Math.floor(yieldAmount * 2));
+                    
+                    delete growingPlants[drugId];
+                    showNotification(`${drug.emoji} +${yieldAmount.toFixed(1)}g de ${drug.name}!`, 'success');
+                    renderDrugs();
+                    updateUI();
+                } else {
+                    requestAnimationFrame(updateProgress);
+                }
+            };
+            
+            renderDrugs();
+            requestAnimationFrame(updateProgress);
+        }
+
+        function unlockDrug(drugId) {
+            const drug = drugs[drugId];
+            if (gameState.cash >= drug.unlockCost) {
+                gameState.cash -= drug.unlockCost;
+                gameState.unlockedDrugs.push(drugId);
+                showNotification(`🔓 ${drug.name} débloqué!`, 'success');
+                addXP(50);
+                renderDrugs();
+                updateUI();
+            } else {
+                showNotification('❌ Pas assez d\'argent!', 'error');
+            }
+        }
+
+        function unlockCategory(category) {
+            const costs = { hash: 10000, coke: 50000, meth: 100000, psyche: 25000 };
+            if (gameState.cash >= costs[category]) {
+                gameState.cash -= costs[category];
+                gameState.unlockedCategories.push(category);
+                // Unlock first drug of category
+                const firstDrug = Object.entries(drugs).find(([id, d]) => d.category === category);
+                if (firstDrug) gameState.unlockedDrugs.push(firstDrug[0]);
+                showNotification(`🔓 Catégorie ${category.toUpperCase()} débloquée!`, 'success');
+                addXP(100);
+                renderDrugs();
+                updateUI();
+            } else {
+                showNotification('❌ Pas assez d\'argent!', 'error');
+            }
+        }
+
+        // ==================== MARKET ====================
+        function renderInventory() {
+            const container = document.getElementById('inventory');
+            container.innerHTML = '';
+            
+            let hasStock = false;
+            Object.entries(gameState.inventory).forEach(([drugId, amount]) => {
+                if (amount > 0.1) {
+                    hasStock = true;
+                    const drug = drugs[drugId];
+                    container.innerHTML += `
+                        <div class="flex items-center justify-between p-2 glass rounded-lg">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">${drug.emoji}</span>
+                                <span class="font-medium">${drug.name}</span>
+                            </div>
+                            <span class="text-green-400 font-bold">${amount.toFixed(1)}g</span>
+                        </div>
+                    `;
+                }
+            });
+            
+            if (!hasStock) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">📦 Stock vide... Produis quelque chose!</p>';
+            }
+        }
+
+        function generateClients() {
+            clients = [];
+            const clientTypes = [
+                { name: 'Étudiant', emoji: '🎓', multiplier: 0.7 },
+                { name: 'Festivalier', emoji: '🎪', multiplier: 0.9 },
+                { name: 'Hipster', emoji: '🧔', multiplier: 1.0 },
+                { name: 'Businessman', emoji: '💼', multiplier: 1.3 },
+                { name: 'Rappeur', emoji: '🎤', multiplier: 1.5 },
+                { name: 'Influenceur', emoji: '📱', multiplier: 1.4 },
+                { name: 'Acteur', emoji: '🎬', multiplier: 1.8 },
+                { name: 'VIP', emoji: '👑', multiplier: 2.0 },
+                { name: 'Oligarque', emoji: '💎', multiplier: 2.5 },
+                { name: 'Cartel Contact', emoji: '🌍', multiplier: 3.0 }
+            ];
+            
+            for (let i = 0; i < 8; i++) {
+                const clientType = clientTypes[Math.floor(Math.random() * clientTypes.length)];
+                const availableDrugs = gameState.unlockedDrugs.filter(id => (gameState.inventory[id] || 0) > 0);
+                if (availableDrugs.length === 0) continue;
+                
+                const wantedDrug = availableDrugs[Math.floor(Math.random() * availableDrugs.length)] || gameState.unlockedDrugs[0];
+                const drug = drugs[wantedDrug];
+                const quantity = Math.floor(Math.random() * 30) + 5;
+                const pricePerG = drug.basePrice * gameState.priceMultiplier * clientType.multiplier * (0.8 + Math.random() * 0.4);
+                
+                clients.push({ type: clientType, wantedDrug, quantity, pricePerG });
+            }
+            
+            clientTimer = 30;
+            renderClients();
+        }
+
+        function renderClients() {
+            const container = document.getElementById('clients');
+            container.innerHTML = '';
+            
+            if (clients.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8 col-span-2">Aucun client... Produis d\'abord!</p>';
+                return;
+            }
+            
+            clients.forEach((client, index) => {
+                const drug = drugs[client.wantedDrug];
+                const totalPrice = client.quantity * client.pricePerG;
+                const hasStock = (gameState.inventory[client.wantedDrug] || 0) >= client.quantity;
+                
+                container.innerHTML += `
+                    <div class="glass rounded-xl p-4 ${hasStock ? 'border border-green-500/30' : 'opacity-50 border border-red-500/20'}">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="text-4xl">${client.type.emoji}</span>
+                            <div>
+                                <p class="font-bold">${client.type.name}</p>
+                                <p class="text-sm text-gray-400">Veut ${client.quantity}g de ${drug.name} ${drug.emoji}</p>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-green-400 font-bold text-lg">${formatMoney(totalPrice)}</p>
+                                <p class="text-xs text-gray-500">${formatMoney(client.pricePerG)}/g</p>
+                            </div>
+                            <button onclick="sellToClient(${index})" 
+                                class="px-4 py-2 rounded-lg font-bold transition-all ${hasStock ? 'bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500' : 'bg-gray-600 cursor-not-allowed'}"
+                                ${hasStock ? '' : 'disabled'}>
+                                💰 Vendre
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function sellToClient(index) {
+            const client = clients[index];
+            const stock = gameState.inventory[client.wantedDrug] || 0;
+            
+            if (stock >= client.quantity) {
+                const totalPrice = client.quantity * client.pricePerG;
+                gameState.inventory[client.wantedDrug] -= client.quantity;
+                gameState.cash += totalPrice;
+                gameState.totalEarned += totalPrice;
+                gameState.totalSales++;
+                gameState.reputation += Math.floor(totalPrice / 50);
+                gameState.heat = Math.min(100, gameState.heat + 2);
+                
+                addXP(Math.floor(totalPrice / 10));
+                
+                showNotification(`💰 Vendu ${client.quantity}g pour ${formatMoney(totalPrice)}!`, 'success');
+                
+                clients.splice(index, 1);
+                renderClients();
+                renderInventory();
+                updateUI();
+            }
+        }
+
+        function renderBigDeals() {
+            const container = document.getElementById('big-deals');
+            container.innerHTML = '';
+            
+            bigDeals = [];
+            for (let i = 0; i < 3; i++) {
+                const drugId = gameState.unlockedDrugs[Math.floor(Math.random() * gameState.unlockedDrugs.length)];
+                const drug = drugs[drugId];
+                const quantity = Math.floor(Math.random() * 200) + 100;
+                const priceMultiplier = 2 + Math.random() * 2;
+                
+                bigDeals.push({
+                    drugId,
+                    quantity,
+                    totalPrice: quantity * drug.basePrice * gameState.priceMultiplier * priceMultiplier,
+                    heatGain: 15 + Math.floor(Math.random() * 20)
+                });
+            }
+            
+            bigDeals.forEach((deal, index) => {
+                const drug = drugs[deal.drugId];
+                const hasStock = (gameState.inventory[deal.drugId] || 0) >= deal.quantity;
+                
+                container.innerHTML += `
+                    <div class="glass rounded-xl p-4 border border-red-500/30 ${hasStock ? '' : 'opacity-50'}">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="text-4xl">🏴‍☠️</span>
+                            <div>
+                                <p class="font-bold text-red-400">GROS DEAL</p>
+                                <p class="text-sm text-gray-400">${deal.quantity}g de ${drug.name}</p>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <p class="text-2xl font-bold text-green-400">${formatMoney(deal.totalPrice)}</p>
+                            <p class="text-xs text-red-400">⚠️ +${deal.heatGain}% Heat</p>
+                        </div>
+                        <button onclick="doBigDeal(${index})" 
+                            class="w-full py-2 rounded-lg font-bold ${hasStock ? 'bg-gradient-to-r from-red-600 to-orange-600' : 'bg-gray-600 cursor-not-allowed'}"
+                            ${hasStock ? '' : 'disabled'}>
+                            ⚡ Deal It!
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        function doBigDeal(index) {
+            const deal = bigDeals[index];
+            const stock = gameState.inventory[deal.drugId] || 0;
+            
+            if (stock >= deal.quantity) {
+                gameState.inventory[deal.drugId] -= deal.quantity;
+                gameState.cash += deal.totalPrice;
+                gameState.totalEarned += deal.totalPrice;
+                gameState.totalSales++;
+                gameState.heat = Math.min(100, gameState.heat + deal.heatGain);
+                gameState.reputation += 100;
+                
+                addXP(200);
+                
+                showNotification(`🏴‍☠️ GROS DEAL! +${formatMoney(deal.totalPrice)}!`, 'success');
+                renderBigDeals();
+                renderInventory();
+                updateUI();
+            }
+        }
+
+        // ==================== UPGRADES ====================
+        function renderUpgrades() {
+            const categories = {
+                'prod-upgrades': 'production',
+                'biz-upgrades': 'business',
+                'def-upgrades': 'defense',
+                'staff-upgrades': 'staff',
+                'stealth-upgrades': 'stealth',
+                'vehicle-upgrades': 'vehicles'
+            };
+            
+            Object.entries(categories).forEach(([containerId, category]) => {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+                container.innerHTML = '';
+                
+                upgrades[category].forEach((upgrade, index) => {
+                    container.innerHTML += `
+                        <div class="glass rounded-lg p-3 flex items-center justify-between ${upgrade.bought ? 'opacity-50 border border-green-500/50' : ''}">
+                            <div>
+                                <p class="font-bold">${upgrade.name}</p>
+                                <p class="text-sm text-gray-400">${upgrade.desc}</p>
+                            </div>
+                            <button onclick="buyUpgrade('${category}', ${index})" 
+                                class="px-4 py-2 rounded-lg font-bold text-sm transition-all ${upgrade.bought ? 'bg-green-600/50 cursor-not-allowed' : 'bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-500 hover:to-orange-500'}"
+                                ${upgrade.bought ? 'disabled' : ''}>
+                                ${upgrade.bought ? '✓' : formatMoney(upgrade.cost)}
+                            </button>
+                        </div>
+                    `;
+                });
+            });
+        }
+
+        function buyUpgrade(category, index) {
+            const upgrade = upgrades[category][index];
+            if (!upgrade.bought && gameState.cash >= upgrade.cost) {
+                gameState.cash -= upgrade.cost;
+                upgrade.bought = true;
+                upgrade.effect();
+                showNotification(`⚡ ${upgrade.name} acheté!`, 'success');
+                addXP(75);
+                renderUpgrades();
+                updateUI();
+            } else if (!upgrade.bought) {
+                showNotification('❌ Pas assez d\'argent!', 'error');
+            }
+        }
+
+        // ==================== GANG WARS ====================
+        function renderTerritories() {
+            const container = document.getElementById('territory-list');
+            container.innerHTML = '';
+            
+            territories.forEach((territory, index) => {
+                container.innerHTML += `
+                    <div class="glass rounded-lg p-4 ${territory.owned ? 'border-2 border-green-500' : 'border border-gray-600'}">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <p class="font-bold ${territory.owned ? 'text-green-400' : ''}">${territory.name}</p>
+                                <p class="text-xs text-gray-400">Power requis: ${territory.power}</p>
+                            </div>
+                            ${territory.owned ? '<span class="text-green-400">✓</span>' : ''}
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div class="text-sm">
+                                <span class="text-yellow-400">${formatMoney(territory.reward)}</span>
+                                <span class="text-gray-500 mx-1">|</span>
+                                <span class="text-green-400">${formatMoney(territory.income)}/s</span>
+                            </div>
+                            ${!territory.owned ? `
+                                <button onclick="attackTerritory(${index})" 
+                                    class="bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-500 px-3 py-1 rounded-lg font-bold text-sm">
+                                    ⚔️ Attaquer
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderRivalGangs() {
+            const container = document.getElementById('rival-gangs');
+            container.innerHTML = '';
+            
+            rivalGangs.forEach((gang, index) => {
+                if (!gang.alive) return;
+                container.innerHTML += `
+                    <div class="glass rounded-xl p-4 border border-red-500/30 glow-card glow-card-red">
+                        <div class="text-center mb-3">
+                            <span class="text-4xl">${gang.emoji}</span>
+                            <h3 class="font-bold text-red-400">${gang.name}</h3>
+                        </div>
+                        <div class="text-sm text-gray-400 space-y-1 mb-3">
+                            <div class="flex justify-between">
+                                <span>💪 Puissance:</span>
+                                <span>${gang.power}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>💰 Butin:</span>
+                                <span class="text-green-400">${formatMoney(gang.loot)}</span>
+                            </div>
+                        </div>
+                        <button onclick="attackGang(${index})" 
+                            class="w-full py-2 rounded-lg font-bold bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-500 transition-all">
+                            ⚔️ Attaquer
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        function attackTerritory(index) {
+            const territory = territories[index];
+            const myPower = gameState.gangPower + (Math.random() * 30);
+            const enemyPower = territory.power + (Math.random() * 20);
+            
+            if (myPower > enemyPower) {
+                territory.owned = true;
+                gameState.territoriesOwned++;
+                gameState.cash += territory.reward;
+                gameState.totalEarned += territory.reward;
+                gameState.passiveIncome += territory.income;
+                gameState.reputation += 75;
+                gameState.battlesWon++;
+                
+                addXP(150);
+                showNotification(`🎉 ${territory.name} conquis! +${formatMoney(territory.reward)}`, 'success');
+            } else {
+                const loss = Math.floor(gameState.cash * 0.1);
+                gameState.cash = Math.max(0, gameState.cash - loss);
+                gameState.gangMembers = Math.max(1, gameState.gangMembers - 1);
+                showNotification(`💀 Défaite! -${formatMoney(loss)} et -1 membre`, 'error');
+            }
+            
+            renderTerritories();
+            updateUI();
+        }
+
+        function attackGang(index) {
+            const gang = rivalGangs[index];
+            const myPower = gameState.gangPower + (Math.random() * 40);
+            const enemyPower = gang.power + (Math.random() * 30);
+            
+            if (myPower > enemyPower) {
+                gameState.cash += gang.loot;
+                gameState.totalEarned += gang.loot;
+                gameState.reputation += 150;
+                gameState.battlesWon++;
+                gameState.gangPower += 10;
+                
+                gang.power = Math.floor(gang.power * 1.8);
+                gang.loot = Math.floor(gang.loot * 1.8);
+                
+                addXP(200);
+                showNotification(`🎉 Victoire contre ${gang.name}! +${formatMoney(gang.loot)}`, 'success');
+            } else {
+                const loss = Math.floor(gameState.cash * 0.15);
+                gameState.cash = Math.max(0, gameState.cash - loss);
+                gameState.gangMembers = Math.max(1, gameState.gangMembers - 2);
+                showNotification(`💀 Défaite contre ${gang.name}! -${formatMoney(loss)}`, 'error');
+            }
+            
+            renderRivalGangs();
+            updateUI();
+        }
+
+        // ==================== EMPIRE ====================
+        function renderProperties() {
+            const container = document.getElementById('properties-list');
+            container.innerHTML = '';
+            
+            properties.forEach((prop, index) => {
+                container.innerHTML += `
+                    <div class="glass rounded-lg p-3 flex items-center justify-between ${prop.owned ? 'border border-green-500' : ''}">
+                        <div>
+                            <p class="font-bold ${prop.owned ? 'text-green-400' : ''}">${prop.name}</p>
+                            <p class="text-sm text-gray-400">${prop.desc}</p>
+                            <p class="text-xs text-green-400">+${formatMoney(prop.income)}/s</p>
+                        </div>
+                        <button onclick="buyProperty(${index})" 
+                            class="px-4 py-2 rounded-lg font-bold ${prop.owned ? 'bg-green-600/50 cursor-not-allowed' : 'bg-gradient-to-r from-yellow-600 to-amber-600'}"
+                            ${prop.owned ? 'disabled' : ''}>
+                            ${prop.owned ? '✓ Owned' : formatMoney(prop.cost)}
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        function renderBusinesses() {
+            const container = document.getElementById('businesses-list');
+            container.innerHTML = '';
+            
+            businesses.forEach((biz, index) => {
+                container.innerHTML += `
+                    <div class="glass rounded-lg p-3 flex items-center justify-between ${biz.owned ? 'border border-green-500' : ''}">
+                        <div>
+                            <p class="font-bold ${biz.owned ? 'text-green-400' : ''}">${biz.name}</p>
+                            <p class="text-sm text-gray-400">${biz.desc}</p>
+                            <p class="text-xs text-green-400">+${formatMoney(biz.income)}/s</p>
+                        </div>
+                        <button onclick="buyBusiness(${index})" 
+                            class="px-4 py-2 rounded-lg font-bold ${biz.owned ? 'bg-green-600/50 cursor-not-allowed' : 'bg-gradient-to-r from-green-600 to-teal-600'}"
+                            ${biz.owned ? 'disabled' : ''}>
+                            ${biz.owned ? '✓ Owned' : formatMoney(biz.cost)}
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        function renderConnections() {
+            const container = document.getElementById('connections-list');
+            container.innerHTML = '';
+            
+            connections.forEach((conn, index) => {
+                container.innerHTML += `
+                    <div class="glass rounded-lg p-4 ${conn.owned ? 'border border-purple-500' : ''}">
+                        <p class="font-bold ${conn.owned ? 'text-purple-400' : ''}">${conn.name}</p>
+                        <p class="text-sm text-gray-400 mb-2">${conn.desc}</p>
+                        <button onclick="buyConnection(${index})" 
+                            class="w-full py-2 rounded-lg font-bold ${conn.owned ? 'bg-purple-600/50 cursor-not-allowed' : 'bg-gradient-to-r from-purple-600 to-pink-600'}"
+                            ${conn.owned ? 'disabled' : ''}>
+                            ${conn.owned ? '✓ Allié' : formatMoney(conn.cost)}
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        function buyProperty(index) {
+            const prop = properties[index];
+            if (!prop.owned && gameState.cash >= prop.cost) {
+                gameState.cash -= prop.cost;
+                prop.owned = true;
+                gameState.passiveIncome += prop.income;
+                gameState.reputation += 50;
+                showNotification(`🏠 ${prop.name} acheté!`, 'success');
+                addXP(100);
+                renderProperties();
+                updateUI();
+            } else if (!prop.owned) {
+                showNotification('❌ Pas assez d\'argent!', 'error');
+            }
+        }
+
+        function buyBusiness(index) {
+            const biz = businesses[index];
+            if (!biz.owned && gameState.cash >= biz.cost) {
+                gameState.cash -= biz.cost;
+                biz.owned = true;
+                gameState.passiveIncome += biz.income;
+                gameState.heatReduction += 5;
+                showNotification(`🏪 ${biz.name} acheté!`, 'success');
+                addXP(100);
+                renderBusinesses();
+                updateUI();
+            } else if (!biz.owned) {
+                showNotification('❌ Pas assez d\'argent!', 'error');
+            }
+        }
+
+        function buyConnection(index) {
+            const conn = connections[index];
+            if (!conn.owned && gameState.cash >= conn.cost) {
+                gameState.cash -= conn.cost;
+                conn.owned = true;
+                gameState.priceMultiplier *= conn.bonus;
+                showNotification(`🤝 ${conn.name} allié!`, 'success');
+                addXP(150);
+                renderConnections();
+                updateUI();
+            } else if (!conn.owned) {
+                showNotification('❌ Pas assez d\'argent!', 'error');
+            }
+        }
+
+        // ==================== ACHIEVEMENTS ====================
+        const achievementsList = [
+            { id: 'first_sale', name: 'Premier Deal', desc: 'Fais ta première vente', check: () => gameState.totalSales >= 1 },
+            { id: 'rich', name: 'Riche', desc: 'Atteins $100,000', check: () => gameState.cash >= 100000 },
+            { id: 'millionaire', name: 'Millionnaire', desc: 'Atteins $1,000,000', check: () => gameState.cash >= 1000000 },
+            { id: 'producer', name: 'Producteur', desc: 'Produis 1000g', check: () => gameState.totalProduced >= 1000 },
+            { id: 'dealer', name: 'Dealer Pro', desc: 'Fais 100 ventes', check: () => gameState.totalSales >= 100 },
+            { id: 'warrior', name: 'Guerrier', desc: 'Gagne 10 batailles', check: () => gameState.battlesWon >= 10 },
+            { id: 'kingpin', name: 'Kingpin', desc: 'Possède 5 territoires', check: () => gameState.territoriesOwned >= 5 },
+            { id: 'diversified', name: 'Diversifié', desc: 'Débloque toutes les catégories', check: () => gameState.unlockedCategories.length >= 5 }
+        ];
+
+        function renderAchievements() {
+            const container = document.getElementById('achievements');
+            container.innerHTML = '';
+            
+            achievementsList.forEach(ach => {
+                const unlocked = ach.check();
+                container.innerHTML += `
+                    <div class="flex items-center gap-3 p-2 glass rounded-lg ${unlocked ? 'border border-yellow-500' : 'opacity-50'}">
+                        <span class="text-2xl">${unlocked ? '🏆' : '🔒'}</span>
+                        <div>
+                            <p class="font-bold ${unlocked ? 'text-yellow-400' : ''}">${ach.name}</p>
+                            <p class="text-xs text-gray-400">${ach.desc}</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // ==================== EVENTS ====================
+        function triggerRandomEvent() {
+            if (Math.random() < 0.15) {
+                const event = events[Math.floor(Math.random() * events.length)];
+                showEvent(event);
+            }
+        }
+
+        function showEvent(event) {
+            const modal = document.getElementById('event-modal');
+            const content = document.getElementById('event-content');
+            
+            const borderColor = event.type === 'good' ? 'border-green-500' : event.type === 'bad' ? 'border-red-500' : 'border-yellow-500';
+            
+            content.className = `glass rounded-2xl p-6 max-w-lg w-full event-popup border-2 ${borderColor}`;
+            content.innerHTML = `
+                <h3 class="text-2xl font-bold mb-4">${event.title}</h3>
+                <p class="text-lg mb-6">${event.message}</p>
+                <button onclick="acceptEvent()" class="w-full py-3 rounded-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 transition-all">
+                    OK
+                </button>
+            `;
+            
+            window.currentEvent = event;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function acceptEvent() {
+            if (window.currentEvent) {
+                window.currentEvent.effect();
+                updateUI();
+            }
+            document.getElementById('event-modal').classList.add('hidden');
+            document.getElementById('event-modal').classList.remove('flex');
+        }
+
+        // ==================== POLICE RAIDS ====================
+        function checkPoliceRaid() {
+            if (gameState.heat >= 50 && Math.random() < gameState.heat / 200) {
+                triggerRaid();
+            }
+        }
+
+        function triggerRaid() {
+            const raidPower = 20 + Math.floor(gameState.heat);
+            document.getElementById('raid-message').textContent = 
+                `Les flics débarquent avec ${raidPower} unités! Ta défense: ${gameState.gangDefense}`;
+            document.getElementById('raid-modal').classList.remove('hidden');
+            document.getElementById('raid-modal').classList.add('flex');
+            window.raidPower = raidPower;
+        }
+
+        function handleRaid(action) {
+            const raidPower = window.raidPower;
+            
+            if (action === 'bribe') {
+                const bribeCost = raidPower * 500;
+                if (gameState.cash >= bribeCost) {
+                    gameState.cash -= bribeCost;
+                    gameState.heat = Math.max(0, gameState.heat - 30);
+                    showNotification(`💰 Flics corrompus! -${formatMoney(bribeCost)}`, 'warning');
+                } else {
+                    showNotification('❌ Pas assez pour corrompre!', 'error');
+                    handleRaid('fight');
+                    return;
+                }
+            } else if (action === 'fight') {
+                if (gameState.gangDefense + gameState.gangPower / 2 > raidPower) {
+                    gameState.heat = Math.max(0, gameState.heat - 10);
+                    showNotification('🔫 Raid repoussé!', 'success');
+                    gameState.gangMembers = Math.max(1, gameState.gangMembers - 1);
+                } else {
+                    const loss = gameState.cash * 0.3;
+                    gameState.cash -= loss;
+                    gameState.gangMembers = Math.max(1, gameState.gangMembers - 3);
+                    // Lose some inventory
+                    Object.keys(gameState.inventory).forEach(key => {
+                        gameState.inventory[key] *= 0.5;
+                    });
+                    showNotification(`💀 Raid réussi! -${formatMoney(loss)} et stock saisi!`, 'error');
+                }
+            } else if (action === 'flee') {
+                const loss = gameState.cash * 0.2;
+                gameState.cash -= loss;
+                gameState.reputation = Math.max(0, gameState.reputation - 50);
+                showNotification(`🏃 Fuite! -${formatMoney(loss)} -50 rep`, 'warning');
+            }
+            
+            document.getElementById('raid-modal').classList.add('hidden');
+            document.getElementById('raid-modal').classList.remove('flex');
+            updateUI();
+        }
+
+        // ==================== GAME LOOPS ====================
+        function gameLoop() {
+            // Heat decay
+            gameState.heat = Math.max(0, gameState.heat - 0.1 * (1 + gameState.heatReduction / 100));
+            
+            // Passive income
+            gameState.cash += gameState.passiveIncome;
+            gameState.totalEarned += gameState.passiveIncome;
+            
+            // Crypto mining (if owned)
+            if (gameState.crypto > 0) {
+                gameState.crypto += Math.floor(gameState.crypto * 0.001);
+            }
+            
+            updateUI();
+        }
+
+        function init() {
+            renderDrugs();
+            renderInventory();
+            generateClients();
+            renderUpgrades();
+            renderTerritories();
+            renderRivalGangs();
+            renderProperties();
+            renderBusinesses();
+            renderConnections();
+            renderAchievements();
+            updateUI();
+            
+            // Game loop - every second
+            setInterval(gameLoop, 1000);
+            
+            // Client refresh timer
+            setInterval(() => {
+                clientTimer--;
+                document.getElementById('client-timer').textContent = clientTimer + 's';
+                if (clientTimer <= 0) {
+                    generateClients();
+                    renderBigDeals();
+                }
+            }, 1000);
+            
+            // Random events
+            setInterval(triggerRandomEvent, 45000);
+            
+            // Police raids
+            setInterval(checkPoliceRaid, 30000);
+            
+            // Auto-save
+            setInterval(() => {
+                localStorage.setItem('drugEmpireSave', JSON.stringify({
+                    gameState,
+                    territories,
+                    rivalGangs,
+                    upgrades,
+                    properties,
+                    businesses,
+                    connections
+                }));
+            }, 10000);
+        }
+
+        // Load save
+        try {
+            const saved = localStorage.getItem('drugEmpireSave');
+            if (saved) {
+                const data = JSON.parse(saved);
+                Object.assign(gameState, data.gameState);
+                data.territories?.forEach((t, i) => Object.assign(territories[i], t));
+                data.rivalGangs?.forEach((g, i) => Object.assign(rivalGangs[i], g));
+                if (data.upgrades) {
+                    Object.keys(data.upgrades).forEach(cat => {
+                        data.upgrades[cat]?.forEach((u, i) => {
+                            if (upgrades[cat]?.[i]) upgrades[cat][i].bought = u.bought;
+                        });
+                    });
+                }
+                data.properties?.forEach((p, i) => Object.assign(properties[i], p));
+                data.businesses?.forEach((b, i) => Object.assign(businesses[i], b));
+                data.connections?.forEach((c, i) => Object.assign(connections[i], c));
+            }
+        } catch(e) { console.log('No save found'); }
+
+        init();
+    </script>
+</body>
+</html>
